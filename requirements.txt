@@ -1,0 +1,40 @@
+# Core App
+streamlit>=1.30.0
+audio-recorder-streamlit>=0.0.8
+
+# Speech Recognition
+openai-whisper>=20231117
+faster-whisper>=0.10.0
+
+# Optional: Advanced Dutch STT models (all use same dependencies)
+# Uncomment to install Dutch-specific models:
+# - WhisperD-NL: Fine-tuned Whisper Large v3 on CGN (balanced)
+# - Wav2Vec2: XLS-R literal CTC model (strict, punishes bad pronunciation)
+# transformers
+# torch
+# soundfile
+
+# V2: Intonation Analysis (Pitch/Prosody)
+# Install for advanced feedback on melody/intonation:
+praat-parselmouth>=0.4.0  # Praat wrapper for pitch extraction
+fastdtw>=0.3.0            # Dynamic Time Warping for pitch alignment
+matplotlib>=3.5.0         # Pitch visualization
+scipy>=1.7.0              # Distance metrics
+
+# Text-to-Speech
+gTTS>=2.5.0
+
+# Audio Processing
+pydub>=0.25.1
+numpy>=1.24.0,<2.4
+soundfile>=0.12.1
+audioop-lts  # For Python 3.13+ compatibility
+
+# Text Comparison
+rapidfuzz>=3.5.0
+
+# Utilities
+python-dotenv>=1.0.0
+
+# Build Tools (for creating Windows executable)
+pyinstaller>=6.0.0
