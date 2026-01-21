@@ -58,13 +58,53 @@ This guide explains how to create a standalone Windows executable (.exe) that bu
 
 While PyInstaller can only create executables for the OS it runs on, you can use these approaches:
 
-### Option 1: Use a Windows Virtual Machine
+### Option 1: Use GitHub Actions (Recommended - No Windows Machine Needed!)
+
+If your code is on GitHub, you can use their free build servers:
+
+1. **Push your code to GitHub:**
+   ```bash
+   git add .
+   git commit -m "Add Windows build workflow"
+   git push
+   ```
+
+2. **Automatic build:**
+   - GitHub Actions will automatically build the .exe
+   - Check the "Actions" tab on GitHub to monitor progress
+   - Build takes 5-10 minutes
+
+3. **Download the executable:**
+   - Go to the "Actions" tab on GitHub
+   - Click on the latest successful workflow run
+   - Download the "DutchPronunciationTool-Windows" artifact
+   - Extract the ZIP file - your .exe is inside!
+
+4. **Create a release (optional):**
+   ```bash
+   git tag v1.0.0
+   git push origin v1.0.0
+   ```
+   - This creates a GitHub Release with the .exe attached
+   - Users can download directly from the Releases page
+
+**Pros:**
+- ✅ No Windows machine or VM required
+- ✅ Completely free for public repositories
+- ✅ Builds automatically on every push
+- ✅ Consistent build environment
+- ✅ Can create releases automatically
+
+**Setup:**
+The workflow file is already configured at `.github/workflows/build-windows-exe.yml`
+
+### Option 2: Use a Windows Virtual Machine
 
 1. Set up a Windows VM (VirtualBox, VMware, Parallels)
 2. Copy the project to the VM
 3. Follow the "Building on Windows" instructions above
 
-### Option 2: Use Wine (Advanced)
+### Option 3: Use Wine (Advanced)
 
 1. Install Wine on your system
 2. Run the build script:
